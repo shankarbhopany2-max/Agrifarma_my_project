@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>All Products</h3>
+<div class="row">
+  {% for p in products %}
+  <div class="col-md-4 mb-4">
+    <div class="card shadow-sm">
+      {% if p.image %}
+        <img src="{{ url_for('static', filename='uploads/' ~ p.image) }}" class="card-img-top" style="height: 200px; object-fit: cover;">
+      {% else %}
+        <img src="https://via.placeholder.com/200" class="card-img-top">
+      {% endif %}
+      <div class="card-body">
+        <h5 class="card-title">{{ p.name }}</h5>
+        <p class="card-text">{{ p.description }}</p>
+        <p class="text-success fw-bold">PKR {{ p.price }}</p>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
